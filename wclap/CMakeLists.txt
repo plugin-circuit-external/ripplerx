@@ -1,4 +1,4 @@
-# RipplerX as a WCLAP, see circuit-forge/cmake/circuit-forge.cmake for the three configurations.
+# RipplerX as a WCLAP, see circuit-forge/cmake/circuit-forge.cmake for the two configurations.
 cmake_minimum_required(VERSION 3.25)
 project(ripplerx-wclap VERSION 1.5.18 LANGUAGES C CXX ASM)
 
@@ -44,4 +44,6 @@ else()
     add_executable(ripplerx_module module.cpp "${CIRCUIT_FORGE}/modules/wclap_juce/plugin.cpp")
     target_link_libraries(ripplerx_module PRIVATE ripplerx_processor)
     circuit_forge_module(ripplerx_module BUNDLE "${BUNDLE}")
+    add_custom_command(TARGET ripplerx_module POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy "${ROOT}/LICENSE" "${BUNDLE}/LICENSE" VERBATIM)
 endif()
