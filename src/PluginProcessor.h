@@ -90,6 +90,10 @@ public:
     template <typename FloatType>
     void processBlockByType(AudioBuffer<FloatType>& buffer, MidiBuffer& midiMessages);
     void clearVoices();
+#if RIPPLERX_HEADLESS
+    // the host stopped (openDAW resets its devices on stop): resonators, sustain and the stereoizer die
+    void reset() override;
+#endif
     void toggleTheme();
     //==============================================================================
     juce::AudioProcessorEditor* createEditor() override;

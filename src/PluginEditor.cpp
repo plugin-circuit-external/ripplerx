@@ -123,7 +123,7 @@ RipplerXAudioProcessorEditor::RipplerXAudioProcessorEditor(RipplerXAudioProcesso
     polyMenu.addItem("8", 3);
     polyMenu.addItem("12", 4);
     polyMenu.addItem("16", 5);
-    polyMenu.setSelectedId(audioProcessor.polyphony == 1 ? 1 : audioProcessor.polyphony == 4 ? 2 : audioProcessor.polyphony == 8 ? 3 : audioProcessor.polyphony == 12 ? 4 : 5, NotificationType::dontSendNotification);
+    updatePolyMenu();
     polyMenu.onChange = [this]()
         {
             const int value = polyMenu.getSelectedId();
@@ -960,6 +960,11 @@ void RipplerXAudioProcessorEditor::repaintVelSliders()
     noiseD.get()->repaint();
     noiseS.get()->repaint();
     noiseR.get()->repaint();
+}
+
+void RipplerXAudioProcessorEditor::updatePolyMenu()
+{
+    polyMenu.setSelectedId(audioProcessor.polyphony == 1 ? 1 : audioProcessor.polyphony == 4 ? 2 : audioProcessor.polyphony == 8 ? 3 : audioProcessor.polyphony == 12 ? 4 : 5, NotificationType::dontSendNotification);
 }
 
 void RipplerXAudioProcessorEditor::resized()

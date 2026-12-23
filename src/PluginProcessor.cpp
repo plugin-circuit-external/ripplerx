@@ -855,15 +855,36 @@ void RipplerXAudioProcessor::clearVoices()
     }
 }
 
+#if RIPPLERX_HEADLESS
+// Called on the audio thread between blocks: clears what sounds on, allocates nothing
+void RipplerXAudioProcessor::reset()
+{
+    clearVoices();
+    sustainPedal = false;
+    sustainPedalNotes.clear();
+    comb.clear();
+    limiter.clear();
+}
+#endif
+
 //==============================================================================
+// RIPPLERX_HEADLESS: a DSP-only build (the editor runs elsewhere, e.g. WebCLAP's split UI)
 bool RipplerXAudioProcessor::hasEditor() const
 {
+#if RIPPLERX_HEADLESS
+    return false;
+#else
     return true; // (change this to false if you choose to not supply an editor)
+#endif
 }
 
 juce::AudioProcessorEditor* RipplerXAudioProcessor::createEditor()
 {
+#if RIPPLERX_HEADLESS
+    return nullptr;
+#else
     return new RipplerXAudioProcessorEditor (*this);
+#endif
 }
 
 //==============================================================================
@@ -872,6 +893,7 @@ void RipplerXAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
     auto mallet_type = (int)params.getRawParameterValue("mallet_type")->load();
     auto state = params.copyState();
     state.setProperty("currentProgram", currentProgram, nullptr);
+    state.setProperty("polyphony", polyphony, nullptr); // WebCLAP: there is no settings file to keep it
 
     if (mallet_type == kUserFile && malletSampler->isUserFile) {
         juce::MemoryOutputStream mo;
@@ -900,6 +922,11 @@ void RipplerXAudioProcessor::setStateInformation (const void* data, int sizeInBy
 
             if (state.hasProperty("currentProgram")) {
                 currentProgram = static_cast<int>(state.getProperty("currentProgram"));
+            }
+            // WebCLAP: older states have none and leave it as it is
+            if (state.hasProperty("polyphony")) {
+                polyphony = juce::jlimit(1, globals::MAX_POLYPHONY, static_cast<int>(state.getProperty("polyphony")));
+                paramChanged = true; // the next block prepares voices that were not in use
             }
             // migrate a_cut and b_cut to new normalized range
             auto a_cut = state.getChildWithProperty("id", "a_cut");

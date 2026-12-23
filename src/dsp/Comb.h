@@ -17,6 +17,15 @@ public:
     std::fill(buf.begin(), buf.end(), 0.0);
   }
 
+#if RIPPLERX_HEADLESS
+  // silence without resizing (the processor's reset() runs on the audio thread)
+  void clear()
+  {
+    pos = 0;
+    std::fill(buf.begin(), buf.end(), 0.0);
+  }
+#endif
+
   std::tuple<double, double> process(double input) {
     buf[pos] = input;
     pos = (pos + 1) % buf.size();

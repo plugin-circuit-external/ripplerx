@@ -53,6 +53,15 @@ public:
 		runave = 0.0;
 	}
 
+#if RIPPLERX_HEADLESS
+	// forget the gain reduction (the processor's reset() runs on the audio thread)
+	void clear()
+	{
+		rundb = 0.0;
+		runave = 0.0;
+	}
+#endif
+
 	std::tuple<double, double> process(double spl0, double spl1)
 	{
 		auto maxspl = fmax(fabs(spl0), fabs(spl1));

@@ -30,6 +30,7 @@ public:
     //==============================================================================
     void parameterChanged (const juce::String& parameterID, float newValue) override;
     void toggleUIComponents ();
+    void updatePolyMenu(); // WebCLAP: shows a voice count that came with a state
     void loadTheme();
     void paint (juce::Graphics&) override;
     void resized() override;
