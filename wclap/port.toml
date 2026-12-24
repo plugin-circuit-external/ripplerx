@@ -18,3 +18,9 @@ url = "https://design.ubuntu.com/font"
 copyright = ["Copyright 2011 Canonical Ltd."]
 paths = ["resources/Ubuntu-Medium.ttf"]
 notice = ["kit:licenses/fonts/Ubuntu-font-1.0.txt"]
+
+[[component]]
+name = "FairlyChildish limiter"
+license = "BSD-3-Clause"
+paths = ["src/dsp/Limiter.h"]
+notice = ["src/dsp/Limiter.h"]
